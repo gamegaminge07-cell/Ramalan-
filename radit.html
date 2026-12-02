@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Untuk Nyimas Anissa Zahira 💌</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Inter:wght@300;400;500;600&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --glass-bg: rgba(255, 255, 255, 0.08);
+    --glass-border: rgba(255, 255, 255, 0.18);
+    --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+    --fg: #fff5f8;
+    --fg2: #e8c4d8;
+    --accent: #ff9ec4;
+    --accent2: #ff6ba8;
+    --gold: #ffd97d;
+    --success: #7ee8b0;
+    color-scheme: dark;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  body {
+    background: linear-gradient(135deg, #ff9ec4 0%, #c084fc 50%, #7c3aed 100%);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+    color: var(--fg);
+    font-family: 'Inter', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    padding: 20px;
+  }
+
+  @keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  /* === Background Partikel === */
+  .bubbles {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .bubble {
+    position: absolute;
+    bottom: -100px;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 50%;
+    animation: floatUp linear infinite;
+    backdrop-filter: blur(2px);
+  }
+  @keyframes floatUp {
+    0% { transform: translateY(0) scale(1); opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 0.6; }
+    100% { transform: translateY(-110vh) scale(1.2); opacity: 0; }
+  }
+
+  .heart-float {
+    position: fixed;
+    font-size: 20px;
+    animation: heartFloat linear infinite;
+    z-index: 1;
+    pointer-events: none;
+    opacity: 0;
+  }
+  @keyframes heartFloat {
+    0% { transform: translateY(0) rotate(0); opacity: 0; }
+    10% { opacity: 0.8; }
+    100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+  }
+
+  /* === Container === */
+  .container {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    max-width: 420px;
+  }
+
+  /* === Glass Card Base === */
+  .glass {
+    background: var(--glass-bg);
+    backdrop-filter: blur(16px) saturate(180%);
+    -webkit-backdrop-filter: blur(16px) saturate(180%);
+    border: 1px solid var(--glass-border);
+    border-radius: 24px;
+    box-shadow: var(--glass-shadow);
+  }
+
+  /* === Screen System === */
+  .screen {
+    display: none;
+    animation: fadeIn 0.6s ease both;
+  }
+  .screen.active {
+    display: block;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px) scale(0.96); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  /* === Screen 1: PIN === */
+  .card-pin {
+    padding: 32px 24px;
+    text-align: center;
+  }
+
+  .header-pin .emoji {
+    font-size: 42px;
+    display: inline-block;
+    animation: bounce 2s ease-in-out infinite;
+    margin-bottom: 8px;
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+
+  .header-pin h2 {
+    font-family: 'Cinzel', serif;
+    font-size: 18px;
+    color: #fff;
+    margin-bottom: 6px;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+  }
+  .header-pin p {
+    font-size: 13px;
+    color: var(--fg2);
+    margin-bottom: 24px;
+  }
+
+  .pin-dots {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+  .pin-dot {
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.15);
+    border: 2px solid rgba(255,255,255,0.3);
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .pin-dot.filled {
+    background: var(--accent2);
+    border-color: #fff;
+    box-shadow: 0 0 15px var(--accent2);
+    transform: scale(1.1);
+  }
+  .pin-dot.active {
+    border-color: var(--gold);
+    box-shadow: 0 0 12px var(--gold);
+    animation: pulseDot 1.2s ease-in-out infinite;
+  }
+  @keyframes pulseDot {
+    0%, 100% { box-shadow: 0 0 8px var(--gold); }
+    50% { box-shadow: 0 0 20px var(--gold); }
+  }
+
+  .keypad {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+  .key {
+    background: rgba(255,255,255,0.18);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 14px;
+    padding: 16px 0;
+    font-family: 'Inter', sans-serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: #fff;
+    cursor: pointer;
+    transition: all 0.15s;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  }
+  .key:hover {
+    background: rgba(255,255,255,0.3);
+    transform: translateY(-2px);
+  }
+  .key:active {
+    transform: scale(0.95);
+    background: var(--accent2);
+  }
+  .key.delete {
+    background: rgba(255, 107, 168, 0.4);
+    font-size: 18px;
+  }
+  .error-msg {
+    color: #fff;
+    background: rgba(255, 60, 100, 0.5);
+    backdrop-filter: blur(8px);
+    font-size: 13px;
+    margin-top: 16px;
+    padding: 10px;
+    border-radius: 12px;
+    font-weight: 500;
+    min-height: 0;
+    opacity: 0;
+    transition: opacity 0.3s;
+    border: 1px solid rgba(255,255,255,0.2);
+  }
+  .error-msg.show {
+    opacity: 1;
+    animation: shake 0.4s;
+  }
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-6px); }
+    75% { transform: translateX(6px); }
+  }
+
+  /* === Screen 2: Ucapan Ultah === */
+  .card-ulta {
+    padding: 32px 24px;
+    text-align: center;
+  }
+  .cake-big {
+    font-size: 70px;
+    display: inline-block;
+    animation: cakeBounce 2s ease-in-out infinite;
+    margin-bottom: 8px;
+    filter: drop-shadow(0 0 20px rgba(255,217,125,0.6));
+  }
+  @keyframes cakeBounce {
+    0%, 100% { transform: translateY(0) rotate(-3deg); }
+    50% { transform: translateY(-10px) rotate(3deg); }
+  }
+  .card-ulta h1 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 38px;
+    background: linear-gradient(135deg, #fff, var(--gold), #fff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1.2;
+    animation: shine 3s linear infinite;
+    background-size: 200% auto;
+    margin-bottom: 6px;
+  }
+  @keyframes shine {
+    to { background-position: 200% center; }
+  }
+  .card-ulta .date {
+    font-size: 14px;
+    color: var(--gold);
+    font-style: italic;
+    margin-bottom: 16px;
+    font-weight: 600;
+  }
+  .card-ulta .wish {
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--fg);
+    margin-bottom: 20px;
+    padding: 0 8px;
+  }
+
+  /* === Pantun & Prank Cantik === */
+  .card-cantik {
+    padding: 28px 22px;
+    text-align: center;
+    max-height: 92vh;
+    overflow-y: auto;
+  }
+  .card-cantik::-webkit-scrollbar { width: 0; }
+
+  .pantun {
+    font-size: 15px;
+    line-height: 1.9;
+    color: var(--fg);
+    margin-bottom: 20px;
+    font-style: italic;
+    text-align: left;
+    padding: 16px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 14px;
+    border-left: 4px solid var(--gold);
+  }
+  .pantun strong {
+    color: var(--gold);
+    font-style: normal;
+  }
+
+  .countdown {
+    font-family: 'Cinzel', serif;
+    font-size: 56px;
+    font-weight: 700;
+    color: var(--gold);
+    text-shadow: 0 0 30px rgba(255,217,125,0.7);
+    margin: 20px 0;
+    min-height: 70px;
+    transition: transform 0.3s;
+  }
+  .countdown.tick {
+    animation: tickAnim 0.5s ease;
+  }
+  @keyframes tickAnim {
+    0% { transform: scale(1.5); opacity: 0.5; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+
+  .result-cantik {
+    display: none;
+    animation: fadeIn 0.6s ease both;
+  }
+  .result-cantik.show { display: block; }
+  .result-cantik .big-text {
+    font-family: 'Dancing Script', cursive;
+    font-size: 28px;
+    color: var(--gold);
+    margin-bottom: 8px;
+    line-height: 1.3;
+  }
+  .result-cantik .sub-text {
+    font-size: 15px;
+    color: var(--fg);
+    margin-bottom: 24px;
+    line-height: 1.6;
+  }
+
+  /* Tombol */
+  .btn {
+    padding: 15px 20px;
+    border-radius: 14px;
+    border: none;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    backdrop-filter: blur(10px);
+    margin-top: 10px;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--accent2), var(--accent));
+    color: #fff;
+    box-shadow: 0 6px 20px rgba(255, 107, 168, 0.5);
+    border: 1px solid rgba(255,255,255,0.3);
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(255, 107, 168, 0.7);
+  }
+  .btn-primary:active { transform: scale(0.97); }
+  .btn-primary:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  .btn-gold {
+    background: linear-gradient(135deg, var(--gold), #ffb347);
+    color: #4a1d2e;
+    box-shadow: 0 6px 20px rgba(255, 217, 125, 0.5);
+    border: 1px solid rgba(255,255,255,0.4);
+    font-weight: 700;
+  }
+  .btn-gold:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(255, 217, 125, 0.7);
+  }
+
+  /* === Full Blur Overlay: I LOVE U === */
+  .love-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(124, 58, 237, 0.6);
+    backdrop-filter: blur(30px) saturate(200%);
+    -webkit-backdrop-filter: blur(30px) saturate(200%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.8s ease;
+    text-align: center;
+    padding: 20px;
+  }
+  .love-overlay.show {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .love-overlay .love-text {
+    font-family: 'Dancing Script', cursive;
+    font-size: 72px;
+    font-weight: 700;
+    background: linear-gradient(135deg, #fff, var(--gold), var(--accent2), #fff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    background-size: 300% auto;
+    animation: shine 2s linear infinite, heartBeat 1.5s ease-in-out infinite;
+    line-height: 1.1;
+    filter: drop-shadow(0 0 30px rgba(255,217,125,0.8));
+  }
+  @keyframes heartBeat {
+    0%, 100% { transform: scale(1); }
+    15% { transform: scale(1.15); }
+    30% { transform: scale(1); }
+    45% { transform: scale(1.1); }
+  }
+  .love-overlay .love-sub {
+    font-size: 16px;
+    color: #fff;
+    margin-top: 10px;
+    letter-spacing: 2px;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+  }
+  .love-overlay .close-love {
+    margin-top: 40px;
+    padding: 12px 30px;
+    background: rgba(255,255,255,0.2);
+    border: 1px solid rgba(255,255,255,0.4);
+    color: #fff;
+    border-radius: 100px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+    transition: all 0.2s;
+  }
+  .love-overlay .close-love:hover {
+    background: rgba(255,255,255,0.35);
+  }
+
+  /* === Screen 4: Pesan Radit === */
+  .card-pesan {
+    padding: 28px 22px;
+    max-height: 92vh;
+    overflow-y: auto;
+  }
+  .card-pesan::-webkit-scrollbar { width: 0; }
+
+  .love-letter {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 18px;
+    padding: 20px;
+    margin-bottom: 18px;
+    position: relative;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.2);
+  }
+  .love-letter::before {
+    content: '💌';
+    position: absolute;
+    top: 10px; right: 14px;
+    font-size: 24px;
+    opacity: 0.5;
+  }
+  .love-letter h3 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 25px;
+    color: var(--gold);
+    margin-bottom: 10px;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  }
+  .love-letter p {
+    font-size: 13px;
+    line-height: 1.75;
+    color: var(--fg);
+    margin-bottom: 12px;
+    text-align: justify;
+  }
+  .love-letter .highlight {
+    color: var(--gold);
+    font-weight: 600;
+    background: rgba(255,217,125,0.15);
+    padding: 2px 6px;
+    border-radius: 6px;
+  }
+  .love-letter .signature {
+    text-align: right;
+    font-family: 'Dancing Script', cursive;
+    font-size: 22px;
+    color: var(--accent);
+    margin-top: 12px;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  }
+  .love-letter .hashtags {
+    font-size: 11px;
+    color: var(--fg2);
+    margin-top: 4px;
+    text-align: right;
+  }
+
+  /* === Screen 5: Form Balasan Nis === */
+  .card-reply {
+    padding: 28px 22px;
+  }
+  .card-reply h2 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 30px;
+    color: var(--gold);
+    text-align: center;
+    margin-bottom: 6px;
+  }
+  .card-reply .subtitle {
+    text-align: center;
+    font-size: 13px;
+    color: var(--fg2);
+    margin-bottom: 20px;
+  }
+  .form-group {
+    margin-bottom: 14px;
+  }
+  .form-group label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--fg2);
+    margin-bottom: 6px;
+    letter-spacing: 0.5px;
+  }
+  .form-group input,
+  .form-group textarea {
+    width: 100%;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 12px;
+    padding: 13px 16px;
+    color: #fff;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    outline: none;
+    transition: all 0.25s;
+    backdrop-filter: blur(8px);
+  }
+  .form-group input::placeholder,
+  .form-group textarea::placeholder {
+    color: rgba(255,255,255,0.5);
+  }
+  .form-group input:focus,
+  .form-group textarea:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(255,217,125,0.2);
+    background: rgba(255,255,255,0.18);
+  }
+  .form-group textarea {
+    resize: vertical;
+    min-height: 100px;
+  }
+
+  /* === Toast === */
+  .toast {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: rgba(255,255,255,0.2);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(255,255,255,0.3);
+    color: #fff;
+    padding: 14px 24px;
+    border-radius: 16px;
+    font-size: 14px;
+    font-weight: 500;
+    z-index: 10000;
+    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+    max-width: 90%;
+    text-align: center;
+  }
+  .toast.show {
+    transform: translateX(-50%) translateY(0);
+  }
+
+  /* Confetti */
+  .confetti {
+    position: fixed;
+    width: 10px; height: 10px;
+    top: -10px;
+    animation: fall linear forwards;
+    z-index: 5;
+    border-radius: 2px;
+    pointer-events: none;
+  }
+  @keyframes fall {
+    to { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+  }
+
+  /* Responsive small */
+  @media (max-width: 360px) {
+    .love-overlay .love-text { font-size: 56px; }
+    .card-ulta h1 { font-size: 30px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Background Partikel -->
+<div class="bubbles" id="bubbles"></div>
+
+<div class="container">
+  <!-- === SCREEN 1: PIN === -->
+  <div class="screen active" id="screenPin">
+    <div class="glass card-pin">
+      <div class="header-pin">
+        <div class="emoji">🔐</div>
+        <h2>Tebak PIN-nya di Sini 😜</h2>
+        <p>Masukkan 4 angka rahasia ya sayang~</p>
+      </div>
+      <div class="pin-dots" id="pinDots">
+        <div class="pin-dot active"></div>
+        <div class="pin-dot"></div>
+        <div class="pin-dot"></div>
+        <div class="pin-dot"></div>
+      </div>
+      <div class="keypad">
+        <button class="key" onclick="inputPin('1')">1</button>
+        <button class="key" onclick="inputPin('2')">2</button>
+        <button class="key" onclick="inputPin('3')">3</button>
+        <button class="key" onclick="inputPin('4')">4</button>
+        <button class="key" onclick="inputPin('5')">5</button>
+        <button class="key" onclick="inputPin('6')">6</button>
+        <button class="key" onclick="inputPin('7')">7</button>
+        <button class="key" onclick="inputPin('8')">8</button>
+        <button class="key" onclick="inputPin('9')">9</button>
+        <button class="key" onclick="inputPin('0')">0</button>
+        <button class="key delete" onclick="deletePin()">⌫</button>
+      </div>
+      <div class="error-msg" id="errorMsg">Salah sayang, password nya 0123</div>
+    </div>
+  </div>
+
+  <!-- === SCREEN 2: UCAPAN ULTAH === -->
+  <div class="screen" id="screenUlta">
+    <div class="glass card-ulta">
+      <div class="cake-big">🎂</div>
+      <h1>Selamat Ulta, Nis!</h1>
+      <div class="date">✨ 21 Januari ✨</div>
+      <div class="wish">
+        Selamat ulang tahun ya, Nis! 🎉<br>
+        Semoga di umur yang baru ini, kamu selalu diberi kesehatan, kebahagiaan, dan semua impianmu bisa tercapai. Aamiin 🤲✨
+      </div>
+      <button class="btn btn-primary" onclick="goToScreen('screenCantik')">
+        Lanjut ➡️
+      </button>
+    </div>
+  </div>
+
+  <!-- === SCREEN 3: PRANK CANTIK + PANTUN === -->
+  <div class="screen" id="screenCantik">
+    <div class="glass card-cantik">
+      <div id="prankStage">
+        <div class="pantun">
+          Kamu tau gak?<br><br>
+          Ada 5 cara untuk<br>
+          <strong>Menjadi cantik</strong> ✨
+        </div>
+        <div class="countdown" id="countdown">⏰ 3</div>
+        <button class="btn btn-primary" id="btnLanjut" onclick="startCountdown()">
+          Lanjut ▶️
+        </button>
+      </div>
+
+      <div class="result-cantik" id="resultCantik">
+        <div class="big-text">Loh.. kok nungguin?!😝</div>
+        <div class="sub-text">
+          kan kamu sudah cantik🤭<br>
+          <strong style="color: var(--gold);">Cantik banget malah😆🩷</strong>
+        </div>
+        <button class="btn btn-gold" onclick="showLoveOverlay()">
+          ✨ Coba Pencet ✨
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- === SCREEN 4: PESAN RADIT === -->
+  <div class="screen" id="screenPesan">
+    <div class="glass card-pesan">
+      <div class="love-letter">
+        <h3>Untuk Nyimas Anissa Zahira,</h3>
+        <p>Nis jujur aku galak samo kau dari lamo bahkan dari awal mpls, dari dulu aku selalu merhatiin kamu dari jauh, sampe sekarang pun aku selalu merhatiin kamu, dak teraso 2 tahun sudah lewat bahkan kita mau lulus, tapi perasaan ini tetep samo Nis aku masih galak dengen kau, dan kalo kamu mau tau setiap aku sholat ataupun doa aku selalu manaruh kan namamu Nis,</p>
+        <p><strong>Pesan terakhir dari aku:</strong> <span class="highlight">"Semangat terus ya aku selalu suport kamu kapan pun dan dimana pun, jaga kesehatannya pola makannya patuh dengan orang tua jangan keluyuran terus lah belajar untuk menuntut ilmu banggahkan lah orang tua, dan raih cita-cita mu"</span></p>
+        <p>Semoga berhasil <strong>SEMANGAATT SAYAANGG.</strong></p>
+        <div class="signature">Radit / iraannzz</div>
+        <div class="hashtags">#iraannzz #Radit</div>
+      </div>
+      <button class="btn btn-primary" onclick="goToScreen('screenReply')">
+        💌 Balas Pesan
+      </button>
+    </div>
+  </div>
+
+  <!-- === SCREEN 5: FORM BALASAN NIS === -->
+  <div class="screen" id="screenReply">
+    <div class="glass card-reply">
+      <h2>Balas Pesan Radit</h2>
+      <div class="subtitle">Tulis balasanmu di sini ya, Nis 💕</div>
+      <form id="replyForm" onsubmit="submitReply(event)">
+        <div class="form-group">
+          <label>Nama Kamu</label>
+          <input type="text" id="replyName" placeholder="Nyimas Anissa Zahira" required>
+        </div>
+        <div class="form-group">
+          <label>Email Kamu (untuk balasan)</label>
+          <input type="email" id="replyEmail" placeholder="emailkamu@gmail.com" required>
+        </div>
+        <div class="form-group">
+          <label>Pesan Balasan</label>
+          <textarea id="replyMessage" placeholder="Tulis pesan balasanmu untuk Radit di sini..." required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">
+          💌 Kirim Balasan ke Gmail Radit
+        </button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- === FULL BLUR OVERLAY: I LOVE U === -->
+<div class="love-overlay" id="loveOverlay">
+  <div class="love-text">I Love U</div>
+  <div class="love-sub">💖 Dari Radit untuk Nis 💖</div>
+  <button class="close-love" onclick="closeLoveAndGoPesan()">Lanjut ➡️</button>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast">💌 Mengirim balasan...</div>
+
+<script>
+  // === Partikel Bubbles ===
+  const bubblesContainer = document.getElementById('bubbles');
+  for (let i = 0; i < 20; i++) {
+    const bubble = document.createElement('div');
+    bubble.classList.add('bubble');
+    const size = Math.random() * 40 + 15;
+    bubble.style.width = `${size}px`;
+    bubble.style.height = `${size}px`;
+    bubble.style.left = `${Math.random() * 100}%`;
+    bubble.style.animationDuration = `${Math.random() * 10 + 12}s`;
+    bubble.style.animationDelay = `${Math.random() * 10}s`;
+    bubblesContainer.appendChild(bubble);
+  }
+
+  // === Floating Hearts ===
+  const hearts = ['💖', '💕', '🌸', '✨', '💗', '🌷'];
+  setInterval(() => {
+    const heart = document.createElement('div');
+    heart.classList.add('heart-float');
+    heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+    heart.style.left = `${Math.random() * 100}%`;
+    heart.style.bottom = '-30px';
+    heart.style.animationDuration = `${Math.random() * 4 + 6}s`;
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 10000);
+  }, 800);
+
+  // === Screen Navigation ===
+  function goToScreen(id) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+  }
+
+  // === Logika PIN ===
+  const CORRECT_PIN = "0123";
+  let currentPin = "";
+  const pinDots = document.querySelectorAll('.pin-dot');
+  const errorMsg = document.getElementById('errorMsg');
+
+  function updateDots() {
+    pinDots.forEach((dot, index) => {
+      dot.classList.remove('filled', 'active');
+      if (index < currentPin.length) dot.classList.add('filled');
+      else if (index === currentPin.length) dot.classList.add('active');
+    });
+  }
+
+  function inputPin(num) {
+    if (currentPin.length < 4) {
+      currentPin += num;
+      updateDots();
+      errorMsg.classList.remove('show');
+      if (navigator.vibrate) navigator.vibrate(30);
+      if (currentPin.length === 4) setTimeout(checkPin, 350);
+    }
+  }
+
+  function deletePin() {
+    if (currentPin.length > 0) {
+      currentPin = currentPin.slice(0, -1);
+      updateDots();
+      errorMsg.classList.remove('show');
+    }
+  }
+
+  function checkPin() {
+    if (currentPin === CORRECT_PIN) {
+      if (navigator.vibrate) navigator.vibrate([50, 50, 100]);
+      createConfetti();
+      goToScreen('screenUlta');
+    } else {
+      errorMsg.classList.add('show');
+      currentPin = "";
+      updateDots();
+      if (navigator.vibrate) navigator.vibrate([100, 50, 100]);
+    }
+  }
+
+  // === Countdown Prank Cantik ===
+  let countdownInterval = null;
+  function startCountdown() {
+    const btn = document.getElementById('btnLanjut');
+    const cd = document.getElementById('countdown');
+    btn.disabled = true;
+
+    const steps = ['⏰ 3', '⏰ 2', '⏰ 1', '⏰ 0'];
+    let idx = 0;
+
+    function tick() {
+      cd.textContent = steps[idx];
+      cd.classList.remove('tick');
+      void cd.offsetWidth; // force reflow
+      cd.classList.add('tick');
+      if (navigator.vibrate) navigator.vibrate(40);
+
+      idx++;
+      if (idx >= steps.length) {
+        clearInterval(countdownInterval);
+        // Selesai countdown → tampilkan hasil cantik
+        setTimeout(() => {
+          document.getElementById('prankStage').style.display = 'none';
+          document.getElementById('resultCantik').classList.add('show');
+          createConfetti();
+        }, 500);
+      }
+    }
+
+    tick(); // langsung tampil 3
+    countdownInterval = setInterval(tick, 1000);
+  }
+
+  // === Love Overlay ===
+  function showLoveOverlay() {
+    document.getElementById('loveOverlay').classList.add('show');
+    if (navigator.vibrate) navigator.vibrate([100, 50, 100, 50, 200]);
+    // Hujan hati di overlay
+    for (let i = 0; i < 20; i++) {
+      setTimeout(() => {
+        const h = document.createElement('div');
+        h.textContent = ['💖', '💕', '💗', '❤️'][Math.floor(Math.random() * 4)];
+        h.style.position = 'fixed';
+        h.style.left = Math.random() * 100 + 'vw';
+        h.style.top = '-50px';
+        h.style.fontSize = (Math.random() * 20 + 20) + 'px';
+        h.style.zIndex = '10000';
+        h.style.pointerEvents = 'none';
+        h.style.transition = 'transform 3s linear, opacity 3s';
+        document.body.appendChild(h);
+        requestAnimationFrame(() => {
+          h.style.transform = `translateY(110vh) rotate(${Math.random() * 360}deg)`;
+          h.style.opacity = '0';
+        });
+        setTimeout(() => h.remove(), 3200);
+      }, i * 100);
+    }
+  }
+
+  function closeLoveAndGoPesan() {
+    document.getElementById('loveOverlay').classList.remove('show');
+    setTimeout(() => {
+      goToScreen('screenPesan');
+    }, 400);
+  }
+
+  // === Submit Balasan via FormSubmit ===
+  function submitReply(e) {
+    e.preventDefault();
+    const toast = document.getElementById('toast');
+    toast.textContent = '💌 Mengirim balasan...';
+    toast.classList.add('show');
+
+    const name = document.getElementById('replyName').value;
+    const email = document.getElementById('replyEmail').value;
+    const message = document.getElementById('replyMessage').value;
+
+    const data = {
+      _subject: `💌 Balasan dari ${name} untuk Radit`,
+      _template: "table",
+      _captcha: "false",
+      "Nama Pengirim": name,
+      "Email Pengirim": email,
+      "Pesan Balasan": message,
+      "Dikirim Pada": new Date().toLocaleString('id-ID'),
+      "Balasan Untuk": "Radit / iraannzz"
+    };
+
+    // ⚠️ GANTI EMAIL DI BAWAH DENGAN EMAIL GMAIL RADIT
+    fetch("https://formsubmit.co/ajax/kewob14252@thinkatime.com", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Accept": "application/json"
+      },
+      body: JSON.stringify(data)
+    })
+    .then(res => res.json())
+    .then(() => {
+      toast.textContent = '💌 Balasan berhasil dikirim ke Gmail Radit!';
+      document.getElementById('replyForm').reset();
+      setTimeout(() => toast.classList.remove('show'), 3500);
+    })
+    .catch(() => {
+      toast.textContent = '⚠️ Gagal kirim, coba lagi ya...';
+      setTimeout(() => toast.classList.remove('show'), 3500);
+    });
+  }
+
+  // === Confetti ===
+  function createConfetti() {
+    const colors = ['#ffd97d', '#ff9ec4', '#c084fc', '#7ee8b0', '#fff'];
+    for (let i = 0; i < 50; i++) {
+      const c = document.createElement('div');
+      c.classList.add('confetti');
+      c.style.left = Math.random() * 100 + 'vw';
+      c.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+      c.style.animationDuration = (Math.random() * 2 + 2) + 's';
+      c.style.animationDelay = Math.random() * 0.5 + 's';
+      c.style.width = (Math.random() * 8 + 5) + 'px';
+      c.style.height = (Math.random() * 8 + 5) + 'px';
+      if (Math.random() > 0.5) c.style.borderRadius = '50%';
+      document.body.appendChild(c);
+      setTimeout(() => c.remove(), 4500);
+    }
+  }
+
+  // === Keyboard PIN ===
+  document.addEventListener('keydown', (e) => {
+    if (document.getElementById('screenPin').classList.contains('active')) {
+      if (e.key >= '0' && e.key <= '9') inputPin(e.key);
+      if (e.key === 'Backspace') deletePin();
+    }
+  });
+</script>
+</body>
+</html>
